@@ -7,7 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 test('authenticated admin can access leads index page in filament', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->admin()->create();
     $lead = Lead::factory()->create([
         'name' => 'Pak Direktur Tambang',
         'phone' => '081233445566',

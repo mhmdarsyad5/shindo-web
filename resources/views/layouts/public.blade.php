@@ -32,6 +32,9 @@
 
 <body
     class="bg-white text-neutral-900 antialiased min-h-screen flex flex-col overflow-x-clip selection:bg-[#0067b1] selection:text-white">
+    @if(!empty($site->gtm_id))
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ urlencode($site->gtm_id) }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    @endif
 
     @include('partials.top-bar')
 

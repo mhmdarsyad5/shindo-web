@@ -14,9 +14,16 @@ class LeadController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
+        if ($request->filled('website')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Permintaan tidak valid.',
+            ], 422);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'phone' => ['required', 'string', 'max:50'],
+            'phone' => ['required', 'string', 'min:8', 'max:30', 'regex:/^[0-9+\-\s()]+$/'],
             'email' => ['nullable', 'email', 'max:255'],
             'company' => ['nullable', 'string', 'max:255'],
             'truck_series' => ['nullable', 'string', 'max:255'],

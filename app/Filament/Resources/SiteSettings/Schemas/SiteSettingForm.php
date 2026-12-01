@@ -210,6 +210,38 @@ class SiteSettingForm
                                             ->columnSpanFull(),
                                     ]),
                             ]),
+
+                        // TAB 7: GOOGLE & ANALYTICS (GSC, GTM, GA4)
+                        Tab::make('Google & Analytics')
+                            ->icon('heroicon-o-chart-bar')
+                            ->schema([
+                                Section::make('Google Search Console, Tag Manager & GA4')
+                                    ->description('Cukup paste ID atau kode verifikasi di sini untuk menghubungkan tools Google ke seluruh halaman publik.')
+                                    ->schema([
+                                        TextInput::make('gsc_verification_code')
+                                            ->label('Google Search Console Verification Code')
+                                            ->placeholder('e.g. abcdef123456... atau paste full tag <meta name="google-site-verification" ...>')
+                                            ->helperText('Jika paste full tag <meta ...>, token content akan otomatis diekstrak saat disimpan.')
+                                            ->maxLength(255)
+                                            ->columnSpanFull(),
+
+                                        Grid::make(2)->schema([
+                                            TextInput::make('gtm_id')
+                                                ->label('Google Tag Manager ID (GTM)')
+                                                ->placeholder('GTM-XXXXXXX')
+                                                ->regex('/^GTM-[A-Z0-9]+$/i')
+                                                ->helperText('Otomatis inject script GTM di <head> dan <noscript> di <body>.')
+                                                ->maxLength(50),
+
+                                            TextInput::make('ga4_measurement_id')
+                                                ->label('Google Analytics 4 ID (GA4)')
+                                                ->placeholder('G-XXXXXXXXXX')
+                                                ->regex('/^G-[A-Z0-9]+$/i')
+                                                ->helperText('Kosongkan jika GA4 sudah dipasang di dalam GTM agar tidak double tracking.')
+                                                ->maxLength(50),
+                                        ]),
+                                    ]),
+                            ]),
                     ])
                     ->columnSpanFull(),
             ]);

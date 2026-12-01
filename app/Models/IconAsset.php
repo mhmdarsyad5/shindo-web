@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\HtmlSanitizer;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -11,6 +12,22 @@ class IconAsset extends Model
     use HasFactory;
 
     protected $guarded = [];
+
+    protected static function booted(): void
+    {
+        static::saved(function (IconAsset $iconAsset): void {
+            if ($iconAsset->file_path && str_ends_with(strtolower($iconAsset->file_path), '.svg')) {
+                $disk = Storage::disk('public');
+                if ($disk->exists($iconAsset->file_path)) {
+                    $raw = $disk->get($iconAsset->file_path);
+                    $sanitized = HtmlSanitizer::sanitizeSvg($raw);
+                    if ($sanitized !== $raw) {
+                        $disk->put($iconAsset->file_path, $sanitized);
+                    }
+                }
+            }
+        });
+    }
 
     /**
      * Get the full URL to the icon asset.

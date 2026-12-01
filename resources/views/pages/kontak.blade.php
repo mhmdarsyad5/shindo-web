@@ -193,6 +193,10 @@
                                     class="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-[#0067b1] focus:ring-1 focus:ring-[#0067b1] bg-white"></textarea>
                             </div>
 
+                            <div class="hidden" aria-hidden="true">
+                                <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+                            </div>
+
                             <div class="pt-1">
                                 <button type="submit" id="contact-submit-btn"
                                     class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0067b1] hover:bg-[#00528e] text-white font-bold text-sm uppercase font-barlow-condensed not-italic tracking-wider shadow-sm transition-colors cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
@@ -286,6 +290,7 @@
                                 email,
                                 company,
                                 notes: message,
+                                website: document.getElementById('contact-website')?.value || '',
                                 source: 'contact_page'
                             })
                         });

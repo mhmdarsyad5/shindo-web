@@ -31,6 +31,27 @@ class SiteSetting extends Model
         'nav_items' => 'array',
     ];
 
+    protected static function booted(): void
+    {
+        static::saving(function (SiteSetting $setting): void {
+            if (! empty($setting->gsc_verification_code)) {
+                $rawGsc = trim((string) $setting->gsc_verification_code);
+                if (preg_match('/content\s*=\s*["\']([^"\']+)["\']/i', $rawGsc, $matches)) {
+                    $rawGsc = trim($matches[1]);
+                }
+                $setting->gsc_verification_code = $rawGsc;
+            }
+
+            if (! empty($setting->gtm_id)) {
+                $setting->gtm_id = strtoupper(trim((string) $setting->gtm_id));
+            }
+
+            if (! empty($setting->ga4_measurement_id)) {
+                $setting->ga4_measurement_id = strtoupper(trim((string) $setting->ga4_measurement_id));
+            }
+        });
+    }
+
     public static function current(): self
     {
         return static::firstOrCreate([], [

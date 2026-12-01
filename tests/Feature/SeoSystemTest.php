@@ -3,6 +3,7 @@
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\Seo;
+use App\Models\SiteSetting;
 use App\Models\TruckSeries;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -106,7 +107,7 @@ test('sitemap xml renders active series, products, and published posts only', fu
 });
 
 test('authenticated admin can access seo resource in filament', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->admin()->create();
     $seo = Seo::create([
         'page' => 'kontak',
         'meta_title' => 'Kontak SHINDO',
@@ -138,4 +139,25 @@ test('blog detail page renders post seo metadata, og article, and blogposting js
     $response->assertSee('property="og:type" content="article"', false);
     $response->assertSee('"@type":"BlogPosting"', false);
     $response->assertSee('"@type":"BreadcrumbList"', false);
+});
+
+test('site setting extracts gsc token and renders gsc, gtm, and ga4 tags on frontend', function () {
+    $site = SiteSetting::current();
+    $site->update([
+        'gsc_verification_code' => '<meta name="google-site-verification" content="verify-token-xyz" />',
+        'gtm_id' => ' gtm-abc1234 ',
+        'ga4_measurement_id' => ' g-99887766 ',
+    ]);
+
+    expect($site->fresh()->gsc_verification_code)->toBe('verify-token-xyz');
+    expect($site->fresh()->gtm_id)->toBe('GTM-ABC1234');
+    expect($site->fresh()->ga4_measurement_id)->toBe('G-99887766');
+
+    $response = $this->get('/');
+
+    $response->assertStatus(200);
+    $response->assertSee('name="google-site-verification" content="verify-token-xyz"', false);
+    $response->assertSee('GTM-ABC1234', false);
+    $response->assertSee('https://www.googletagmanager.com/ns.html?id=GTM-ABC1234', false);
+    $response->assertSee('https://www.googletagmanager.com/gtag/js?id=G-99887766', false);
 });

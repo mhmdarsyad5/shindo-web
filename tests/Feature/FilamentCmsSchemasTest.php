@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 test('authenticated admin can access all CMS settings and resource edit pages', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->admin()->create();
 
     $about = AboutSetting::current();
     $site = SiteSetting::current();

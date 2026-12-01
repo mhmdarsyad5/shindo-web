@@ -115,6 +115,9 @@
 
 <body
     class="bg-white text-neutral-900 antialiased min-h-screen flex flex-col overflow-x-clip selection:bg-[#0067b1] selection:text-white">
+    @if(!empty($site->gtm_id))
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ urlencode($site->gtm_id) }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    @endif
 
     @include('partials.top-bar')
 
@@ -921,6 +924,10 @@
                                 class="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-[#0067b1] focus:ring-1 focus:ring-[#0067b1] bg-slate-50 focus:bg-white text-slate-900 transition-colors"></textarea>
                         </div>
 
+                        <div class="hidden" aria-hidden="true">
+                            <input type="text" id="quote-website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
                         <div class="pt-2">
                             <button type="submit" id="quote-submit-btn"
                                 class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0067b1] hover:bg-[#00528e] text-white font-bold text-sm uppercase font-barlow-condensed not-italic tracking-wider shadow-md transition-all duration-200 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed">
@@ -1245,6 +1252,7 @@
                             email,
                             company,
                             notes,
+                            website: document.getElementById('quote-website')?.value || '',
                             source: 'homepage'
                         })
                     });
