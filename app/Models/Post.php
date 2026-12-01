@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 class Post extends Model
@@ -22,12 +23,16 @@ class Post extends Model
     protected static function booted(): void
     {
         static::saved(function (Post $post): void {
+            Cache::forget('sitemap_xml');
+
             if ($post->is_featured) {
                 static::where('id', '!=', $post->id)
                     ->where('is_featured', true)
                     ->update(['is_featured' => false]);
             }
         });
+
+        static::deleted(fn () => Cache::forget('sitemap_xml'));
     }
 
     public function resolveImageUrl(?string $path, string $defaultAsset = ''): string

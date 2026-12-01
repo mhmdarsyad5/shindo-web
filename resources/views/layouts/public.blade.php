@@ -2,19 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full scroll-smooth">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'SHINDO | Dealer Resmi SHACMAN Indonesia')</title>
-
-    <meta name="description"
-        content="@yield('meta_description', 'Authorized Dealer Resmi SHACMAN Indonesia - Solusi Truk Heavy Duty Terbaik & Tangguh di Segala Medan.')">
-    @hasSection('meta_keywords')
-    <meta name="keywords" content="@yield('meta_keywords')">
-    @endif
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    @include('partials.seo-head')
 
     <!-- Google Fonts: Barlow & Barlow Condensed -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

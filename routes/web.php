@@ -14,6 +14,7 @@ use App\Models\SiteSetting;
 use App\Models\SparepartsSetting;
 use App\Models\TruckSeries;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Livewire\Volt\Volt;
@@ -357,6 +358,82 @@ Route::get('/kontak', function () {
 Route::post('/leads', [LeadController::class, 'store'])
     ->middleware('throttle:15,1')
     ->name('leads.store');
+
+Route::get('/sitemap.xml', function () {
+    $xml = Cache::remember('sitemap_xml', 3600, function (): string {
+        $urls = [];
+
+        $urls[] = ['loc' => route('home'), 'priority' => '1.0', 'changefreq' => 'weekly'];
+        $urls[] = ['loc' => route('produk'), 'priority' => '0.8', 'changefreq' => 'weekly'];
+        $urls[] = ['loc' => route('layanan'), 'priority' => '0.8', 'changefreq' => 'monthly'];
+        $urls[] = ['loc' => route('spareparts'), 'priority' => '0.8', 'changefreq' => 'monthly'];
+        $urls[] = ['loc' => route('blog'), 'priority' => '0.8', 'changefreq' => 'daily'];
+        $urls[] = ['loc' => route('tentang-kami'), 'priority' => '0.6', 'changefreq' => 'monthly'];
+        $urls[] = ['loc' => route('kontak'), 'priority' => '0.6', 'changefreq' => 'monthly'];
+
+        TruckSeries::where('is_active', true)->orderBy('order_column')->get()->each(function (TruckSeries $series) use (&$urls): void {
+            $key = strtolower((string) ($series->key ?? $series->name));
+            $urls[] = [
+                'loc' => route('produk.series', $key),
+                'lastmod' => $series->updated_at?->toAtomString(),
+                'priority' => '0.7',
+                'changefreq' => 'weekly',
+            ];
+        });
+
+        Product::where('is_active', true)->orderBy('order_column')->get()->each(function (Product $product) use (&$urls): void {
+            $urls[] = [
+                'loc' => route('produk.detail', $product->slug),
+                'lastmod' => $product->updated_at?->toAtomString(),
+                'priority' => '0.7',
+                'changefreq' => 'weekly',
+            ];
+        });
+
+        Post::where('is_published', true)->orderByDesc('published_at')->get()->each(function (Post $post) use (&$urls): void {
+            $urls[] = [
+                'loc' => route('blog.detail', $post->slug),
+                'lastmod' => ($post->updated_at ?? $post->published_at)?->toAtomString(),
+                'priority' => '0.7',
+                'changefreq' => 'weekly',
+            ];
+        });
+
+        $lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
+        foreach ($urls as $item) {
+            $lines[] = '  <url>';
+            $lines[] = '    <loc>'.e($item['loc']).'</loc>';
+            if (! empty($item['lastmod'])) {
+                $lines[] = '    <lastmod>'.e($item['lastmod']).'</lastmod>';
+            }
+            $lines[] = '    <changefreq>'.$item['changefreq'].'</changefreq>';
+            $lines[] = '    <priority>'.$item['priority'].'</priority>';
+            $lines[] = '  </url>';
+        }
+        $lines[] = '</urlset>';
+
+        return implode("\n", $lines);
+    });
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+})->name('sitemap');
+
+Route::get('/robots.txt', function () {
+    $isRawIp = filter_var(request()->getHost(), FILTER_VALIDATE_IP) !== false;
+    $lines = ['User-agent: *'];
+
+    if ($isRawIp) {
+        $lines[] = 'Disallow: /';
+    } else {
+        $lines[] = 'Allow: /';
+        $lines[] = 'Disallow: /admin';
+        $lines[] = 'Disallow: /filament';
+        $lines[] = 'Disallow: /livewire';
+        $lines[] = 'Sitemap: '.url('/sitemap.xml');
+    }
+
+    return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+})->name('robots');
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');

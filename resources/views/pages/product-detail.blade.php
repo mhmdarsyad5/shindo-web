@@ -12,6 +12,7 @@
 
 @section('title', $product->name . ' — Detail & Spesifikasi | SHINDO')
 @section('meta_description', \Illuminate\Support\Str::limit(strip_tags($product->description ?? ($product->name . ' — Truk heavy duty resmi SHACMAN Indonesia.')), 155))
+@section('og_image', $product->image_url)
 
 @push('styles')
 <style>

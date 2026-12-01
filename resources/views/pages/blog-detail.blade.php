@@ -2,6 +2,7 @@
 
 @section('title', $post->seo_title ?: (Str::limit($post->title, 50) . ' | SHINDO'))
 @section('meta_description', $post->seo_description ?: Str::limit(strip_tags($post->excerpt ?? $post->content), 155))
+@section('og_image', $post->image_url)
 @if(!empty($post->seo_keywords))
 @section('meta_keywords', $post->seo_keywords)
 @endif

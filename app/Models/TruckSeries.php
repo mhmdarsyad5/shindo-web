@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 class TruckSeries extends Model
@@ -12,6 +13,12 @@ class TruckSeries extends Model
     use HasFactory;
 
     protected $guarded = [];
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget('sitemap_xml'));
+        static::deleted(fn () => Cache::forget('sitemap_xml'));
+    }
 
     protected $casts = [
         'is_active' => 'boolean',

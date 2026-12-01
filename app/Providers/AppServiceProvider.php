@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\View\Composers\SeoComposer;
 use App\Models\SiteSetting;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -21,10 +22,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer('*', function ($view) {
+        View::composer('*', function ($view): void {
             if (! $view->offsetExists('site')) {
-                $view->with('site', SiteSetting::first() ?? new SiteSetting);
+                $view->with('site', SiteSetting::current());
             }
         });
+
+        View::composer(['welcome', 'pages.*'], SeoComposer::class);
     }
 }
