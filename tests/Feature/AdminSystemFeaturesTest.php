@@ -28,7 +28,10 @@ test('admin can access users, roles, activity logs, and media explorer in filame
     $this->actingAs($admin)->get("/admin/roles/{$role->id}/edit")->assertStatus(200);
 
     $this->actingAs($admin)->get('/admin/activity-logs')->assertStatus(200);
-    $this->actingAs($admin)->get('/admin/media-explorer')->assertStatus(200)->assertSee('Media Library');
+    $this->actingAs($admin)->get('/admin/media-explorer')->assertStatus(200)->assertSee('Media Library')->assertSee('LOGO%20SHINDO.png', false);
+
+    auth()->logout();
+    $this->get('/admin/login')->assertStatus(200)->assertSee('LOGO%20SHINDO.png', false);
 
     expect($admin->fresh()->last_seen_at)->not->toBeNull();
     expect($admin->fresh()->isOnline())->toBeTrue();

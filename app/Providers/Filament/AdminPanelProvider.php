@@ -30,6 +30,9 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandName('SHINDO')
+            ->brandLogo(asset('images/LOGO%20SHINDO.png'))
+            ->brandLogoHeight('2.5rem')
             ->defaultThemeMode(ThemeMode::Light)
             ->colors([
                 'primary' => Color::hex('#0067b1'),
