@@ -89,7 +89,7 @@ class PostForm
                                             TextInput::make('name')
                                                 ->label('Nama Kategori')
                                                 ->required()
-                                                ->unique('blog_categories', 'name'),
+                                                ->unique('blog_categories', 'name', ignoreRecord: false),
                                         ])
                                         ->createOptionUsing(function (array $data): string {
                                             $cat = BlogCategory::create(['name' => $data['name']]);
@@ -107,7 +107,7 @@ class PostForm
                                             TextInput::make('name')
                                                 ->label('Nama Tag')
                                                 ->required()
-                                                ->unique('blog_tags', 'name'),
+                                                ->unique('blog_tags', 'name', ignoreRecord: false),
                                         ])
                                         ->createOptionUsing(function (array $data): string {
                                             $tag = BlogTag::create(['name' => $data['name']]);
