@@ -115,3 +115,27 @@ test('authenticated admin can access seo resource in filament', function () {
     $this->actingAs($user)->get('/admin/seos')->assertStatus(200)->assertSee('kontak');
     $this->actingAs($user)->get("/admin/seos/{$seo->id}/edit")->assertStatus(200);
 });
+
+test('blog detail page renders post seo metadata, og article, and blogposting json-ld', function () {
+    $post = Post::create([
+        'title' => 'Panduan Perawatan Mesin Weichai',
+        'slug' => 'panduan-perawatan-mesin-weichai',
+        'excerpt' => 'Ringkasan perawatan mesin Weichai.',
+        'content' => '<p>Konten lengkap artikel.</p>',
+        'seo_title' => 'Custom SEO Title Artikel Weichai',
+        'seo_description' => 'Custom SEO Description Artikel Weichai.',
+        'seo_keywords' => 'weichai, shacman, perawatan',
+        'is_published' => true,
+        'published_at' => now(),
+    ]);
+
+    $response = $this->get('http://shindo.id/blog/'.$post->slug);
+
+    $response->assertStatus(200);
+    $response->assertSee('<title>Custom SEO Title Artikel Weichai</title>', false);
+    $response->assertSee('Custom SEO Description Artikel Weichai.', false);
+    $response->assertSee('weichai, shacman, perawatan', false);
+    $response->assertSee('property="og:type" content="article"', false);
+    $response->assertSee('"@type":"BlogPosting"', false);
+    $response->assertSee('"@type":"BreadcrumbList"', false);
+});
