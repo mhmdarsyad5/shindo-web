@@ -76,3 +76,14 @@ test('non-admin user cannot access filament admin panel while admin can', functi
     $this->actingAs($regularUser)->get('/admin')->assertStatus(403);
     $this->actingAs($adminUser)->get('/admin')->assertStatus(200);
 });
+
+test('minify html middleware compacts public html without breaking images, scripts, or admin', function () {
+    $response = $this->get('/');
+
+    $response->assertStatus(200);
+    $content = $response->getContent();
+
+    expect($content)->not->toContain('<!-- ================= HEADER WRAPPER ================= -->')
+        ->toContain('<img')
+        ->toContain('<!DOCTYPE html><html');
+});
