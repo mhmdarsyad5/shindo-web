@@ -45,6 +45,12 @@ test('html and svg sanitizer strips script tags, event handlers, and javascript 
         ->not->toContain('onclick=')
         ->not->toContain('javascript:');
 
+    $bareDomainHtml = '<p><a href="herro.co.id">HER</a> and <a href="/produk">Produk</a></p>';
+    $fixedLinks = HtmlSanitizer::sanitizeHtml($bareDomainHtml);
+
+    expect($fixedLinks)->toContain('href="https://herro.co.id"')
+        ->toContain('href="/produk"');
+
     $dirtySvg = '<svg onload="alert(1)"><script>evil()</script><path d="M0 0"/></svg>';
     $cleanSvg = HtmlSanitizer::sanitizeSvg($dirtySvg);
 

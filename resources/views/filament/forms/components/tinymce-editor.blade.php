@@ -57,6 +57,9 @@
                         content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; padding: 12px; }',
                         branding: false,
                         promotion: false,
+                        link_default_protocol: 'https',
+                        relative_urls: false,
+                        remove_script_host: false,
                         setup: (editor) => {
                             this.editor = editor;
 
