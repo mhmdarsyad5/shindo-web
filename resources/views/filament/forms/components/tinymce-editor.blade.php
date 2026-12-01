@@ -61,11 +61,15 @@
                             this.editor = editor;
 
                             editor.on('init', () => {
-                                const initialContent = targetEl.value || this.state || '';
+                                const initialContent = this.state || targetEl.value || '';
                                 if (initialContent) {
                                     editor.setContent(initialContent);
-                                    this.state = initialContent;
                                 }
+                                this.$nextTick(() => {
+                                    if (this.state && editor.getContent() !== this.state) {
+                                        editor.setContent(this.state);
+                                    }
+                                });
                             });
 
                             const updateLivewire = () => {

@@ -12,6 +12,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -34,6 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(asset('images/LOGO%20SHINDO.png'))
             ->brandLogoHeight('2.5rem')
             ->defaultThemeMode(ThemeMode::Light)
+            ->maxContentWidth(Width::Full)
             ->colors([
                 'primary' => Color::hex('#0067b1'),
             ])
