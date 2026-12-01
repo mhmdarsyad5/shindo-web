@@ -34,7 +34,7 @@ class PostsTable
                     ->limit(50)
                     ->toggleable(),
                 IconColumn::make('is_featured')
-                    ->label('Homepage')
+                    ->label('Featured')
                     ->boolean(),
                 IconColumn::make('is_published')
                     ->label('Published')
