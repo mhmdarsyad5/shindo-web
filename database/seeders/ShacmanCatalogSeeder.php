@@ -17,7 +17,7 @@ class ShacmanCatalogSeeder extends Seeder
     {
         TruckSeries::whereNotIn('key', ['X3000', 'F3000', 'H3000'])->update(['is_active' => false]);
 
-        TruckSeries::updateOrCreate(
+        $x3000 = TruckSeries::updateOrCreate(
             ['key' => 'X3000'],
             [
                 'name' => 'X3000',
@@ -60,6 +60,41 @@ class ShacmanCatalogSeeder extends Seeder
         );
 
         $units = [
+            // X3000 Series (Flagship 6x4)
+            [
+                'slug' => 'x3000-head-tractor-6x4',
+                'truck_series_id' => $x3000->id,
+                'name' => 'SHACMAN X3000 Head Tractor 6x4',
+                'type' => 'Head Tractor',
+                'badge' => 'Flagship 6x4',
+                'drive' => '6x4',
+                'engine' => 'Weichai WP12 / Cummins ISM (380–430 HP)',
+                'capacity' => '40 - 50 Ton GCW',
+                'image' => 'images/products/x3000-head-tractor-6x4.webp',
+                'gallery_images' => [
+                    'images/products/gallery/x3000-tractor-1.webp',
+                    'images/products/gallery/x3000-tractor-2.webp',
+                    'images/products/gallery/x3000-tractor-3.webp',
+                    'images/products/gallery/x3000-tractor-4.webp',
+                ],
+                'description' => 'Flagship tractor head 6x4 seri X3000 untuk angkutan berat jarak jauh dan proyek logistik skala besar dengan kabin berstandar keselamatan Eropa ECE-R29.',
+                'specifications' => [
+                    ['item' => 'Series', 'value' => 'SHACMAN X3000'],
+                    ['item' => 'Application', 'value' => 'Heavy Logistics, Container & Lowbed Hauler'],
+                    ['item' => 'Drive Type', 'value' => '6x4'],
+                    ['item' => 'Engine Power', 'value' => '380 – 430 HP @ 1.900 rpm (Weichai WP12 / Cummins ISM)'],
+                    ['item' => 'Transmission', 'value' => 'FAST 12JSD200T-B (12 Forward, 2 Reverse)'],
+                    ['item' => 'Cab Standard', 'value' => 'X3000 High-Roof / Flat-Roof (ECE-R29 Certified)'],
+                    ['item' => 'Chassis Frame', 'value' => 'One-Piece Stamped High-Strength Alloy Steel'],
+                    ['item' => 'Front Axle', 'value' => 'MAN Technology 9.5T Heavy-Duty'],
+                    ['item' => 'Rear Axle', 'value' => 'MAN 16T Double-Reduction Driving Axle'],
+                    ['item' => 'Fuel Tank', 'value' => '400L – 500L Aluminum Alloy Tank'],
+                    ['item' => 'Tire Size', 'value' => '12.00R20 / 315/80R22.5 Tubeless'],
+                ],
+                'order_column' => 0,
+                'is_featured' => true,
+            ],
+
             // F3000 Series (Off-Road Mining & Cut-and-Fill)
             [
                 'slug' => 'f3000-dump-truck-6x4',
@@ -273,6 +308,17 @@ class ShacmanCatalogSeeder extends Seeder
                     'is_active' => true,
                 ])
             );
+
+            // Mirror seeded public/images/* assets to storage/app/public/images/* so Filament FileUpload previews work.
+            $paths = array_filter(array_merge([$unit['image'] ?? null], $unit['gallery_images'] ?? []));
+            foreach ($paths as $relPath) {
+                $src = public_path($relPath);
+                $dst = storage_path('app/public/'.$relPath);
+                if (is_file($src) && ! is_file($dst)) {
+                    @mkdir(dirname($dst), 0775, true);
+                    @copy($src, $dst);
+                }
+            }
         }
     }
 }

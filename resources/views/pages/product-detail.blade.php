@@ -507,17 +507,17 @@
 
                     <!-- Primary Action Buttons -->
                     <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                        <a href="{{ route('kontak', ['unit' => $product->name]) }}"
+                        <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer"
                             class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0067b1] hover:bg-[#00528e] text-white font-bold text-sm uppercase font-barlow-condensed tracking-wider transition-colors shadow-sm text-center">
-                            <span>Minta Penawaran</span>
+                            <span>Chat WhatsApp</span>
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                             </svg>
                         </a>
 
-                        <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer"
+                        <a href="{{ route('kontak', ['unit' => $product->name]) }}"
                             class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#00163c] hover:bg-[#070e1e] text-white font-bold text-sm uppercase font-barlow-condensed tracking-wider transition-colors shadow-sm text-center">
-                            <span>Hubungi Kami</span>
+                            <span>Form Penawaran</span>
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                             </svg>
@@ -810,18 +810,18 @@
                                     <a href="{{ route('produk.detail', $rel->slug) }}">{{ $rel->name }}</a>
                                 </h3>
                                 <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                                    Chassis {{ strtoupper($relDrive) }} @if(!empty($rel->power_label)) • {{ $rel->power_label }} @endif
+                                    Chassis {{ strtoupper($relDrive) }}@if(!empty($rel->power_label)) • {{ $rel->power_label }}@endif @if(!empty($rel->capacity)) • {{ $rel->capacity }}@endif
                                 </p>
                             </div>
 
                             <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-100">
-                                <a href="https://wa.me/{{ $waPhone }}?text={{ urlencode($relQuote) }}" target="_blank" rel="noopener noreferrer"
-                                    class="flex items-center justify-center py-2.5 px-3 bg-[#0067b1] hover:bg-[#00528e] text-white font-bold text-xs uppercase font-barlow-condensed tracking-wider transition-colors text-center">
-                                    Hubungi Kami
-                                </a>
                                 <a href="{{ route('produk.detail', $rel->slug) }}"
-                                    class="flex items-center justify-center py-2.5 px-3 bg-white hover:bg-slate-50 text-[#0067b1] border border-slate-300 hover:border-[#0067b1] font-bold text-xs uppercase font-barlow-condensed tracking-wider transition-colors text-center">
+                                    class="flex items-center justify-center py-2.5 px-3 bg-[#0067b1] hover:bg-[#00528e] text-white font-bold text-xs uppercase font-barlow-condensed tracking-wider transition-colors text-center">
                                     Detail Unit
+                                </a>
+                                <a href="https://wa.me/{{ $waPhone }}?text={{ urlencode($relQuote) }}" target="_blank" rel="noopener noreferrer"
+                                    class="flex items-center justify-center py-2.5 px-3 bg-white hover:bg-slate-50 text-[#0067b1] border border-slate-300 hover:border-[#0067b1] font-bold text-xs uppercase font-barlow-condensed tracking-wider transition-colors text-center">
+                                    Chat WhatsApp
                                 </a>
                             </div>
                         </div>

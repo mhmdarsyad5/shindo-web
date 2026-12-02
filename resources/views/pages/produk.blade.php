@@ -102,13 +102,13 @@
                         <!-- Model Seri Truk (F3000, X3000, H3000) -->
                         <div class="pt-4">
                             <label class="block text-xs sm:text-sm font-bold uppercase font-sans text-slate-800 mb-3 tracking-wide">
-                                Truck Series
+                                Seri Truk
                             </label>
                             <div class="space-y-3">
                                 <label class="flex items-center space-x-3 cursor-pointer select-none">
                                     <input type="radio" name="filter-series" value="all" {{ ($activeSeri ?? 'all') === 'all' || empty($activeSeri) ? 'checked' : '' }}
                                         class="filter-series-radio w-4 h-4 sm:w-5 sm:h-5 text-[#0067b1] focus:ring-[#0067b1] cursor-pointer">
-                                    <span class="font-bold text-slate-900 text-sm sm:text-base">All Series</span>
+                                    <span class="font-bold text-slate-900 text-sm sm:text-base">Semua Seri</span>
                                     <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 border border-slate-200 ml-auto font-sans">({{ $totalProductsCount ?? $products->total() }})</span>
                                 </label>
                                 @foreach($truckSeries as $series)
@@ -125,17 +125,49 @@
                                 @endforeach
                             </div>
                         </div>
+
+                        @if(isset($productTypes) && $productTypes->isNotEmpty())
+                            <!-- Filter Tipe Unit -->
+                            <div class="pt-5 mt-5 border-t border-slate-200">
+                                <label for="filter-type-select" class="block text-xs sm:text-sm font-bold uppercase font-sans text-slate-800 mb-2.5 tracking-wide">
+                                    Tipe / Aplikasi
+                                </label>
+                                <select id="filter-type-select"
+                                    class="w-full border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-[#0067b1] focus:ring-1 focus:ring-[#0067b1]">
+                                    <option value="">Semua Tipe Unit</option>
+                                    @foreach($productTypes as $typeOption)
+                                        <option value="{{ $typeOption }}" {{ ($activeTipe ?? '') === $typeOption ? 'selected' : '' }}>
+                                            {{ $typeOption }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        @endif
                     </div>
                 </aside>
 
                 <!-- ================= RIGHT PRODUCTS LIST ================= -->
                 <div class="flex-1 w-full">
 
-                    <!-- Top Header Bar -->
-                    <div class="bg-[#0067b1] text-white px-5 py-3.5 mb-6 flex items-center justify-between shadow-xs">
+                    <!-- Top Header Bar + Quick Search -->
+                    <div class="bg-[#0067b1] text-white px-4 sm:px-5 py-3 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
                         <h2 class="text-sm sm:text-base font-bold font-barlow-condensed uppercase not-italic tracking-wider flex items-center space-x-2">
-                            <span>TRUCK SHOW</span>
+                            <span>KATALOG UNIT ({{ $products->total() }})</span>
                         </h2>
+                        <form action="{{ route('produk') }}" method="GET" class="flex items-center w-full sm:w-auto">
+                            @if(($activeSeri ?? 'all') !== 'all')
+                                <input type="hidden" name="seri" value="{{ $activeSeri }}">
+                            @endif
+                            @if(!empty($activeTipe))
+                                <input type="hidden" name="tipe" value="{{ $activeTipe }}">
+                            @endif
+                            <input type="text" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Cari unit, HP, atau tonase..."
+                                class="w-full sm:w-56 px-3 py-1.5 text-xs sm:text-sm bg-white text-slate-900 placeholder-slate-400 border-0 focus:outline-none">
+                            <button type="submit"
+                                class="px-3 py-1.5 bg-[#00163c] hover:bg-slate-900 text-white text-xs font-bold uppercase font-barlow-condensed tracking-wider cursor-pointer">
+                                Cari
+                            </button>
+                        </form>
                     </div>
 
                     <!-- Products Grid -->
@@ -175,22 +207,22 @@
                                             <a href="{{ route('produk.detail', $product->slug) }}">{{ $product->name }}</a>
                                         </h3>
                                         <p class="text-xs sm:text-sm font-medium text-slate-500 font-sans mt-1.5">
-                                            Chassis {{ strtoupper($cleanDrive) }} @if(!empty($product->power_label)) • {{ $product->power_label }} @endif
+                                            Chassis {{ strtoupper($cleanDrive) }}@if(!empty($product->power_label)) • {{ $product->power_label }}@endif @if(!empty($product->capacity)) • {{ $product->capacity }}@endif
                                         </p>
                                     </div>
                                 </div>
 
                                 <!-- Bottom Action Bar -->
                                 <div class="grid grid-cols-2 gap-3 mt-6 pt-4 border-t border-slate-100">
-                                    <a href="https://wa.me/{{ $waPhone }}?text={{ urlencode($quoteText) }}" target="_blank"
-                                        rel="noopener noreferrer" title="Hubungi Kami via WhatsApp"
+                                    <a href="{{ route('produk.detail', $product->slug) }}"
                                         class="flex items-center justify-center py-2.5 sm:py-3 px-3 bg-[#0067b1] hover:bg-[#00528e] text-white font-bold text-xs sm:text-sm uppercase font-barlow-condensed not-italic tracking-wider transition-colors text-center shadow-xs">
-                                        Hubungi Kami
+                                        Detail Unit
                                     </a>
 
-                                    <a href="{{ route('produk.detail', $product->slug) }}"
+                                    <a href="https://wa.me/{{ $waPhone }}?text={{ urlencode($quoteText) }}" target="_blank"
+                                        rel="noopener noreferrer" title="Chat WhatsApp PT SHINDO"
                                         class="flex items-center justify-center py-2.5 sm:py-3 px-3 bg-white hover:bg-slate-50 text-[#0067b1] hover:text-[#004880] border border-slate-300 hover:border-[#0067b1] font-bold text-xs sm:text-sm uppercase font-barlow-condensed not-italic tracking-wider transition-colors text-center shadow-xs">
-                                        Detail Unit
+                                        Chat WhatsApp
                                     </a>
                                 </div>
                             </div>
@@ -254,8 +286,9 @@
                 });
             }
 
-            // Server-Synced Filter Logic (Fokus Truck Series + Pagination)
+            // Server-Synced Filter Logic (Seri + Tipe + Search + Pagination)
             const seriesRadios = document.querySelectorAll('.filter-series-radio');
+            const typeSelect = document.getElementById('filter-type-select');
             const resetBtn = document.getElementById('reset-filters-btn');
             const mobileBadge = document.getElementById('mobile-filter-badge');
             const baseProdukUrl = '{{ route('produk') }}';
@@ -265,14 +298,38 @@
                 mobileBadge.textContent = activeSeri === 'all' ? 'Semua Unit' : '{{ $products->total() }} Unit';
             }
 
+            function buildProdukUrl(seriVal, tipeVal) {
+                const params = new URLSearchParams(window.location.search);
+                params.delete('page');
+                if (seriVal && seriVal !== 'all') {
+                    params.set('seri', seriVal);
+                } else {
+                    params.delete('seri');
+                }
+                if (tipeVal) {
+                    params.set('tipe', tipeVal);
+                } else {
+                    params.delete('tipe');
+                }
+                const qs = params.toString();
+                return qs ? `${baseProdukUrl}?${qs}` : baseProdukUrl;
+            }
+
             seriesRadios.forEach(rb => {
                 rb.addEventListener('change', function () {
                     const selected = (this.value || 'all').toLowerCase();
-                    window.location.href = selected === 'all'
-                        ? baseProdukUrl
-                        : `${baseProdukUrl}?seri=${encodeURIComponent(selected)}`;
+                    const tipeVal = typeSelect ? typeSelect.value : '';
+                    window.location.href = buildProdukUrl(selected, tipeVal);
                 });
             });
+
+            if (typeSelect) {
+                typeSelect.addEventListener('change', function () {
+                    const checkedRadio = document.querySelector('.filter-series-radio:checked');
+                    const seriVal = checkedRadio ? checkedRadio.value.toLowerCase() : 'all';
+                    window.location.href = buildProdukUrl(seriVal, this.value);
+                });
+            }
 
             if (resetBtn) {
                 resetBtn.addEventListener('click', () => {

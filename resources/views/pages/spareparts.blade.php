@@ -80,15 +80,39 @@
     </section>
 
     <!-- ================= 2. KATALOG SPAREPARTS PER KATEGORI ================= -->
-    <section class="w-full bg-white py-14 sm:py-20 border-b border-slate-200">
+    <section class="w-full bg-white py-10 sm:py-16 border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {{-- Quick Search & Category Jump Bar --}}
+            <div class="mb-8 sm:mb-10 bg-slate-50 border border-slate-200 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="relative flex-1 max-w-md">
+                    <input type="text" id="spareparts-search"
+                        placeholder="Cari nama sparepart (misal: Turbocharger, Filter, Valve)..."
+                        class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0067b1] focus:ring-1 focus:ring-[#0067b1]">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    @foreach($categories as $catKey => $catInfo)
+                        <a href="#cat-{{ $catKey }}"
+                            class="px-3 py-1.5 bg-white hover:bg-[#0067b1] text-[#00163c] hover:text-white border border-slate-300 hover:border-[#0067b1] text-xs font-bold uppercase font-barlow-condensed tracking-wider transition-colors">
+                            {{ $catInfo['label'] }}
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+
+            <div id="spareparts-empty-search" class="hidden mb-8 bg-slate-50 border border-slate-300 p-8 text-center">
+                <p class="text-sm text-slate-600 font-sans">Sparepart dengan kata kunci tersebut tidak ditemukan.</p>
+            </div>
+
             <div class="space-y-12 sm:space-y-14">
                 @foreach($categories as $catKey => $catInfo)
                     @php
                         $catItems = $groupedItems[$catKey] ?? [];
                         $stepNum = str_pad((string) ($loop->iteration), 2, '0', STR_PAD_LEFT);
                     @endphp
-                    <section class="reveal-on-scroll">
+                    <section id="cat-{{ $catKey }}" class="spareparts-category-section reveal-on-scroll scroll-mt-24">
                         {{-- Category Heading Bar with Shindo Blue Background --}}
                         <div class="bg-[#0067b1] px-5 py-3 flex items-center justify-between mb-7 shadow-xs">
                             <div class="flex items-center gap-3">
@@ -97,7 +121,7 @@
                                     {{ $catInfo['label'] }}
                                 </h2>
                             </div>
-                            <span class="text-xs font-sans font-bold uppercase tracking-wider text-white/90">
+                            <span class="spareparts-cat-count text-xs font-sans font-bold uppercase tracking-wider text-white/90" data-total="{{ count($catItems) }}">
                                 {{ count($catItems) }} Parts
                             </span>
                         </div>
@@ -105,7 +129,7 @@
                         {{-- Clean Bordered Image + Part Name Grid --}}
                         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-5 gap-y-8">
                             @foreach($catItems as $item)
-                                <div class="flex flex-col items-center text-center group">
+                                <div class="sparepart-item flex flex-col items-center text-center group" data-name="{{ strtolower($item['name']) }}">
                                     <div class="w-24 h-24 sm:w-28 sm:h-28 bg-white border border-slate-200 group-hover:border-[#0067b1] flex items-center justify-center p-2.5 transition-colors">
                                         <img src="{{ asset($item['image']) }}"
                                              alt="{{ $item['name'] }} - {{ $catInfo['label'] }} SHACMAN"
@@ -166,6 +190,43 @@
                 }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
                 revealElements.forEach((el) => observer.observe(el));
+            }
+
+            // Instant Live Search for Spareparts
+            const searchInput = document.getElementById('spareparts-search');
+            const categorySections = document.querySelectorAll('.spareparts-category-section');
+            const emptyState = document.getElementById('spareparts-empty-search');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    const q = this.value.trim().toLowerCase();
+                    let totalVisible = 0;
+
+                    categorySections.forEach((section) => {
+                        const items = section.querySelectorAll('.sparepart-item');
+                        let sectionVisible = 0;
+
+                        items.forEach((item) => {
+                            const name = item.dataset.name || '';
+                            const matches = q === '' || name.includes(q);
+                            item.classList.toggle('hidden', !matches);
+                            if (matches) {
+                                sectionVisible++;
+                                totalVisible++;
+                            }
+                        });
+
+                        section.classList.toggle('hidden', sectionVisible === 0);
+                        const countEl = section.querySelector('.spareparts-cat-count');
+                        if (countEl) {
+                            countEl.textContent = `${sectionVisible} Parts`;
+                        }
+                    });
+
+                    if (emptyState) {
+                        emptyState.classList.toggle('hidden', totalVisible > 0);
+                    }
+                });
             }
         });
     </script>

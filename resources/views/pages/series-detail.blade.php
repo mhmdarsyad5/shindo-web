@@ -819,15 +819,32 @@
         $quoteMsg = urlencode("Halo PT Shindo Tractors Adiperkasa, saya tertarik meminta informasi spesifikasi teknis dan penawaran harga resmi untuk unit SHACMAN " . $seriesKeyValue . " Series.");
     @endphp
 
-    <!-- ================= BREADCRUMBS ================= -->
+    <!-- ================= BREADCRUMBS & QUICK-JUMP BAR ================= -->
     <div class="w-full bg-white border-b border-slate-200">
-        <div class="max-w-[1400px] mx-auto px-5 py-3.5 sm:py-4">
+        <div class="max-w-[1400px] mx-auto px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center space-x-2 text-xs font-sans uppercase tracking-wider text-slate-500">
                 <a href="{{ url('/') }}" class="hover:text-[#0067b1] transition-colors">Beranda</a>
                 <span class="text-slate-300">/</span>
                 <a href="{{ url('/produk') }}" class="hover:text-[#0067b1] transition-colors">Produk</a>
                 <span class="text-slate-300">/</span>
                 <span class="text-[#00163c] font-bold">{{ $seriesKeyValue }}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ url('/produk?seri=' . strtolower($seriesKeyValue)) }}"
+                    class="px-3 py-1.5 bg-[#0067b1] hover:bg-[#00528e] text-white text-xs font-bold uppercase font-barlow-condensed tracking-wider transition-colors">
+                    Lihat Unit {{ $seriesKeyValue }}
+                </a>
+                @if(!empty($seriesData['section3']))
+                    <a href="#keunggulan"
+                        class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-[#00163c] text-xs font-bold uppercase font-barlow-condensed tracking-wider transition-colors">
+                        Keunggulan
+                    </a>
+                @endif
+                <a href="#spesifikasi"
+                    class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-[#00163c] text-xs font-bold uppercase font-barlow-condensed tracking-wider transition-colors">
+                    Spesifikasi
+                </a>
             </div>
         </div>
     </div>
@@ -855,7 +872,7 @@
                                 </div>
                                 <div class="btn_group">
                                     <a href="https://wa.me/{{ $waPhone }}?text={{ $quoteMsg }}" target="_blank" rel="noopener noreferrer" class="btn_quote">
-                                        <span>Hubungi Kami</span>
+                                        <span>Chat WhatsApp</span>
                                         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                                         </svg>
@@ -904,7 +921,7 @@
 
         <!-- ================= SECTION 03: RELIABLE RESULTS (pro_detail03) ================= -->
         @if(!empty($seriesData['section3']))
-            <div class="pro_detail03">
+            <div class="pro_detail03" id="keunggulan">
                 <div class="wrap">
                     <div class="container">
                         <div class="infor fix has_con">
@@ -1123,7 +1140,7 @@
         </div>
 
         <!-- ================= SECTION 08: TWO ACTION CARDS (pro_detail07) ================= -->
-        <div class="pro_detail07">
+        <div class="pro_detail07" id="unit-picker">
             <div class="wrap">
                 <div class="content fix">
                     <div class="item l">
