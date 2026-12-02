@@ -149,25 +149,11 @@
                 <!-- ================= RIGHT PRODUCTS LIST ================= -->
                 <div class="flex-1 w-full">
 
-                    <!-- Top Header Bar + Quick Search -->
-                    <div class="bg-[#0067b1] text-white px-4 sm:px-5 py-3 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+                    <!-- Top Header Bar -->
+                    <div class="bg-[#0067b1] text-white px-5 py-3 mb-6 flex items-center justify-between shadow-xs">
                         <h2 class="text-sm sm:text-base font-bold font-barlow-condensed uppercase not-italic tracking-wider flex items-center space-x-2">
                             <span>KATALOG UNIT ({{ $products->total() }})</span>
                         </h2>
-                        <form action="{{ route('produk') }}" method="GET" class="flex items-center w-full sm:w-auto">
-                            @if(($activeSeri ?? 'all') !== 'all')
-                                <input type="hidden" name="seri" value="{{ $activeSeri }}">
-                            @endif
-                            @if(!empty($activeTipe))
-                                <input type="hidden" name="tipe" value="{{ $activeTipe }}">
-                            @endif
-                            <input type="text" name="q" value="{{ $searchQuery ?? '' }}" placeholder="Cari unit, HP, atau tonase..."
-                                class="w-full sm:w-56 px-3 py-1.5 text-xs sm:text-sm bg-white text-slate-900 placeholder-slate-400 border-0 focus:outline-none">
-                            <button type="submit"
-                                class="px-3 py-1.5 bg-[#00163c] hover:bg-slate-900 text-white text-xs font-bold uppercase font-barlow-condensed tracking-wider cursor-pointer">
-                                Cari
-                            </button>
-                        </form>
                     </div>
 
                     <!-- Products Grid -->

@@ -34,7 +34,6 @@ Route::get('/', function () {
 Route::get('/produk', function () {
     $activeSeri = strtolower((string) request('seri', 'all')) ?: 'all';
     $activeTipe = trim((string) request('tipe', ''));
-    $searchQuery = trim((string) request('q', ''));
 
     $allActiveProducts = Product::where('is_active', true)->get(['id', 'truck_series_id', 'type']);
     $totalProductsCount = $allActiveProducts->count();
@@ -55,23 +54,13 @@ Route::get('/produk', function () {
         ->where('is_active', true)
         ->when($activeSeri !== '' && $activeSeri !== 'all', fn ($q) => $q->where('truck_series_id', $selectedSeries?->id ?? 0))
         ->when($activeTipe !== '', fn ($q) => $q->where('type', $activeTipe))
-        ->when($searchQuery !== '', function ($q) use ($searchQuery): void {
-            $like = '%'.$searchQuery.'%';
-            $q->where(function ($sub) use ($like): void {
-                $sub->where('name', 'like', $like)
-                    ->orWhere('type', 'like', $like)
-                    ->orWhere('drive', 'like', $like)
-                    ->orWhere('engine', 'like', $like)
-                    ->orWhere('capacity', 'like', $like);
-            });
-        })
         ->orderBy('order_column')
         ->paginate(9)
         ->withQueryString();
 
     $site = SiteSetting::current();
 
-    return view('pages.produk', compact('truckSeries', 'products', 'site', 'totalProductsCount', 'seriesCounts', 'activeSeri', 'productTypes', 'activeTipe', 'searchQuery'));
+    return view('pages.produk', compact('truckSeries', 'products', 'site', 'totalProductsCount', 'seriesCounts', 'activeSeri', 'productTypes', 'activeTipe'));
 })->name('produk');
 
 Route::get('/produk/unit/{slug}', function (string $slug) {
