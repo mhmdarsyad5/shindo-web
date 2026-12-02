@@ -175,7 +175,7 @@
                                             <a href="{{ route('produk.detail', $product->slug) }}">{{ $product->name }}</a>
                                         </h3>
                                         <p class="text-xs sm:text-sm font-medium text-slate-500 font-sans mt-1.5">
-                                            Chassis {{ strtoupper($cleanDrive) }} @if(!empty($product->engine)) • {{ $product->engine }} @endif
+                                            Chassis {{ strtoupper($cleanDrive) }} @if(!empty($product->power_label)) • {{ $product->power_label }} @endif
                                         </p>
                                     </div>
                                 </div>

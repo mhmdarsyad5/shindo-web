@@ -33,6 +33,23 @@ class Product extends Model
         return $this->belongsTo(TruckSeries::class, 'truck_series_id');
     }
 
+    /**
+     * Extract the horsepower specification (e.g. "380–430 HP") for product cards.
+     */
+    public function getPowerLabelAttribute(): string
+    {
+        $engine = trim((string) $this->engine);
+        if ($engine === '') {
+            return '';
+        }
+
+        if (preg_match('/([0-9]+(?:\s*[\/–-]\s*[0-9]+)*\s*HP)/iu', $engine, $matches)) {
+            return trim($matches[1]);
+        }
+
+        return $engine;
+    }
+
     public function resolveImageUrl(?string $path, string $defaultAsset = ''): string
     {
         if ($path) {

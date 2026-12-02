@@ -810,7 +810,7 @@
                                     <a href="{{ route('produk.detail', $rel->slug) }}">{{ $rel->name }}</a>
                                 </h3>
                                 <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                                    Chassis {{ strtoupper($relDrive) }} @if(!empty($rel->engine)) • {{ $rel->engine }} @endif
+                                    Chassis {{ strtoupper($relDrive) }} @if(!empty($rel->power_label)) • {{ $rel->power_label }} @endif
                                 </p>
                             </div>
 
