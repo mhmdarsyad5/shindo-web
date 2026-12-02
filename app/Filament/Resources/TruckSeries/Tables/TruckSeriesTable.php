@@ -23,13 +23,6 @@ class TruckSeriesTable
                     ->label('Series')
                     ->weight('bold')
                     ->searchable(),
-                TextColumn::make('badge')
-                    ->label('Badge')
-                    ->badge(),
-                TextColumn::make('title')
-                    ->label('Full Title')
-                    ->limit(30)
-                    ->searchable(),
                 TextColumn::make('order_column')
                     ->label('Order')
                     ->sortable(),
