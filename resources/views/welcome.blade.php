@@ -452,7 +452,7 @@
 
                 <!-- Teks Belakang Truk (Barlow Watermark - Ramping & Proporsional) -->
                 <div id="truck-bg-text"
-                    class="absolute inset-0 flex items-center justify-center font-barlow-condensed font-medium italic text-[#cbd5e1]/40 text-[8.5rem] sm:text-[15.5rem] md:text-[20rem] lg:text-[25rem] xl:text-[28rem] tracking-wide leading-none select-none pointer-events-none z-0 transition-all duration-500 transform whitespace-nowrap">
+                    class="absolute inset-0 flex items-center justify-center font-barlow-condensed font-medium italic text-[#cbd5e1]/40 text-[10.5rem] sm:text-[15.5rem] md:text-[20rem] lg:text-[25rem] xl:text-[28rem] tracking-wide leading-none select-none pointer-events-none z-0 transition-all duration-500 transform whitespace-nowrap">
                     {{ $firstSeries->name ?? 'X3000' }}
                 </div>
 
