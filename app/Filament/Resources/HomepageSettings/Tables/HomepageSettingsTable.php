@@ -12,18 +12,13 @@ class HomepageSettingsTable
     {
         return $table
             ->columns([
-                TextColumn::make('site_title')
-                    ->label('Site Title')
-                    ->searchable()
-                    ->limit(45),
-
                 TextColumn::make('hero_tagline')
                     ->label('Hero Tagline')
                     ->badge()
                     ->color('warning'),
 
-                TextColumn::make('cta_text')
-                    ->label('CTA Button')
+                TextColumn::make('hero_cta_text')
+                    ->label('Hero CTA')
                     ->badge()
                     ->color('info'),
 

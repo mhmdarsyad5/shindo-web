@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\AboutSettings\Pages;
 
 use App\Filament\Resources\AboutSettings\AboutSettingResource;
-use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
 class ListAboutSettings extends ListRecords
@@ -12,8 +11,6 @@ class ListAboutSettings extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [
-            CreateAction::make(),
-        ];
+        return [];
     }
 }

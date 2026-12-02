@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\ServiceSettings\Pages;
 
 use App\Filament\Resources\ServiceSettings\ServiceSettingResource;
-use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
 class ListServiceSettings extends ListRecords
@@ -12,8 +11,6 @@ class ListServiceSettings extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [
-            CreateAction::make(),
-        ];
+        return [];
     }
 }

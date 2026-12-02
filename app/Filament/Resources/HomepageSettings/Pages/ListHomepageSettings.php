@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\HomepageSettings\Pages;
 
 use App\Filament\Resources\HomepageSettings\HomepageSettingResource;
-use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
 class ListHomepageSettings extends ListRecords
@@ -12,8 +11,6 @@ class ListHomepageSettings extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [
-            CreateAction::make(),
-        ];
+        return [];
     }
 }

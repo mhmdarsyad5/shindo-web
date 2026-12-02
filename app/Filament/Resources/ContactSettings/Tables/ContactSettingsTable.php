@@ -17,11 +17,6 @@ class ContactSettingsTable
                     ->searchable()
                     ->limit(45),
 
-                TextColumn::make('office_phone')
-                    ->label('Phone')
-                    ->badge()
-                    ->color('info'),
-
                 TextColumn::make('office_email')
                     ->label('Email')
                     ->badge(),

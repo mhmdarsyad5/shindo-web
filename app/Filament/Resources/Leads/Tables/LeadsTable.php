@@ -39,18 +39,6 @@ class LeadsTable
                     ->label('Company')
                     ->searchable()
                     ->placeholder('-'),
-                TextColumn::make('truck_series')
-                    ->label('Requested Series')
-                    ->searchable()
-                    ->placeholder('-')
-                    ->limit(25),
-                TextColumn::make('quantity')
-                    ->label('Qty')
-                    ->placeholder('-'),
-                TextColumn::make('location')
-                    ->label('Location')
-                    ->searchable()
-                    ->placeholder('-'),
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()

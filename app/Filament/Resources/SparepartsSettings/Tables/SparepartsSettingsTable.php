@@ -17,11 +17,6 @@ class SparepartsSettingsTable
                     ->searchable()
                     ->limit(45),
 
-                TextColumn::make('whatsapp_number')
-                    ->label('WhatsApp Number')
-                    ->badge()
-                    ->color('success'),
-
                 TextColumn::make('updated_at')
                     ->label('Last Updated')
                     ->dateTime('d M Y, H:i')
